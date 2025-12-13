@@ -1,27 +1,21 @@
-import { Fragment } from 'react'
-import { Dialog, Transition } from '@headlessui/react'
-import { 
-  X, 
-  Shield, 
-  Clock, 
-  Zap,
-  Map,
-  ChevronUp
-} from 'lucide-react'
+import { Fragment } from 'react';
+import { Dialog, Transition } from '@headlessui/react';
+import { X, Shield, Clock, Zap, Map, ChevronUp } from 'lucide-react';
 
 const BottomSheet = ({ isOpen, onClose }) => {
   const routeOptions = [
     {
       id: 'safety',
       title: 'Safety-First Route',
-      description: 'Prioritizes well-lit, populated areas with high safety ratings',
+      description:
+        'Prioritizes well-lit, populated areas with high safety ratings',
       icon: Shield,
       color: 'text-green-600',
       bgColor: 'bg-green-50',
       time: '32 min',
       distance: '8.2 km',
       safetyScore: '95%',
-      features: ['Police stations', 'Street lights', 'CCTV coverage']
+      features: ['Police stations', 'Street lights', 'CCTV coverage'],
     },
     {
       id: 'balanced',
@@ -33,7 +27,11 @@ const BottomSheet = ({ isOpen, onClose }) => {
       time: '25 min',
       distance: '6.8 km',
       safetyScore: '85%',
-      features: ['Moderate traffic', 'Some safety features', 'Public transport access']
+      features: [
+        'Moderate traffic',
+        'Some safety features',
+        'Public transport access',
+      ],
     },
     {
       id: 'fastest',
@@ -45,9 +43,9 @@ const BottomSheet = ({ isOpen, onClose }) => {
       time: '18 min',
       distance: '5.4 km',
       safetyScore: '70%',
-      features: ['Direct route', 'High traffic', 'Limited lighting']
-    }
-  ]
+      features: ['Direct route', 'High traffic', 'Limited lighting'],
+    },
+  ];
 
   return (
     <Transition show={isOpen} as={Fragment}>
@@ -115,7 +113,7 @@ const BottomSheet = ({ isOpen, onClose }) => {
                     <div className="flex-1 overflow-y-auto px-6 py-4">
                       <div className="space-y-4">
                         {routeOptions.map((route) => {
-                          const Icon = route.icon
+                          const Icon = route.icon;
                           return (
                             <button
                               key={route.id}
@@ -124,31 +122,44 @@ const BottomSheet = ({ isOpen, onClose }) => {
                             >
                               <div className="flex items-start justify-between">
                                 <div className="flex items-start space-x-3">
-                                  <div className={`p-2 rounded-lg ${route.bgColor}`}>
+                                  <div
+                                    className={`p-2 rounded-lg ${route.bgColor}`}
+                                  >
                                     <Icon size={20} className={route.color} />
                                   </div>
                                   <div className="flex-1">
                                     <div className="flex items-center space-x-2">
-                                      <h3 className="font-bold text-gray-900">{route.title}</h3>
-                                      <span className={`px-2 py-1 rounded-full text-xs font-semibold ${route.bgColor} ${route.color}`}>
+                                      <h3 className="font-bold text-gray-900">
+                                        {route.title}
+                                      </h3>
+                                      <span
+                                        className={`px-2 py-1 rounded-full text-xs font-semibold ${route.bgColor} ${route.color}`}
+                                      >
                                         {route.safetyScore} Safe
                                       </span>
                                     </div>
-                                    <p className="text-sm text-gray-600 mt-1">{route.description}</p>
-                                    
+                                    <p className="text-sm text-gray-600 mt-1">
+                                      {route.description}
+                                    </p>
+
                                     <div className="flex items-center space-x-4 mt-3">
                                       <div className="flex items-center space-x-1 text-sm text-gray-700">
                                         <Clock size={16} />
                                         <span>{route.time}</span>
                                       </div>
                                       <div className="flex items-center space-x-1 text-sm text-gray-700">
-                                        <ChevronUp size={16} className="rotate-45" />
+                                        <ChevronUp
+                                          size={16}
+                                          className="rotate-45"
+                                        />
                                         <span>{route.distance}</span>
                                       </div>
                                     </div>
 
                                     <div className="mt-3">
-                                      <div className="text-xs font-medium text-gray-500 mb-1">SAFETY FEATURES</div>
+                                      <div className="text-xs font-medium text-gray-500 mb-1">
+                                        SAFETY FEATURES
+                                      </div>
                                       <div className="flex flex-wrap gap-1">
                                         {route.features.map((feature, idx) => (
                                           <span
@@ -162,27 +173,35 @@ const BottomSheet = ({ isOpen, onClose }) => {
                                     </div>
                                   </div>
                                 </div>
-                                
+
                                 <div className="ml-4">
-                                  <div className={`w-3 h-3 rounded-full border-2 ${route.id === 'safety' ? 'border-green-500 bg-green-500' : 'border-gray-300'}`} />
+                                  <div
+                                    className={`w-3 h-3 rounded-full border-2 ${route.id === 'safety' ? 'border-green-500 bg-green-500' : 'border-gray-300'}`}
+                                  />
                                 </div>
                               </div>
                             </button>
-                          )
+                          );
                         })}
                       </div>
 
                       {/* Additional Options */}
                       <div className="mt-6 pt-6 border-t border-gray-200">
-                        <h4 className="font-medium text-gray-900 mb-3">Additional Options</h4>
+                        <h4 className="font-medium text-gray-900 mb-3">
+                          Additional Options
+                        </h4>
                         <div className="grid grid-cols-2 gap-3">
                           <button className="touch-target p-3 rounded-lg border border-gray-200 hover:border-blue-500 hover:bg-blue-50 safe-transition flex flex-col items-center">
                             <Shield size={20} className="text-gray-600 mb-2" />
-                            <span className="text-sm font-medium">Avoid Areas</span>
+                            <span className="text-sm font-medium">
+                              Avoid Areas
+                            </span>
                           </button>
                           <button className="touch-target p-3 rounded-lg border border-gray-200 hover:border-blue-500 hover:bg-blue-50 safe-transition flex flex-col items-center">
                             <Clock size={20} className="text-gray-600 mb-2" />
-                            <span className="text-sm font-medium">Set Departure</span>
+                            <span className="text-sm font-medium">
+                              Set Departure
+                            </span>
                           </button>
                         </div>
                       </div>
@@ -192,8 +211,10 @@ const BottomSheet = ({ isOpen, onClose }) => {
                     <div className="px-6 py-4 border-t border-gray-200 bg-gray-50">
                       <button
                         onClick={() => {
-                          toast.success('Safety-First route selected! Navigation started.')
-                          onClose()
+                          toast.success(
+                            'Safety-First route selected! Navigation started.',
+                          );
+                          onClose();
                         }}
                         className="touch-target w-full py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 safe-transition flex items-center justify-center space-x-2"
                         aria-label="Start navigation with selected route"
@@ -210,7 +231,7 @@ const BottomSheet = ({ isOpen, onClose }) => {
         </div>
       </Dialog>
     </Transition>
-  )
-}
+  );
+};
 
-export default BottomSheet
+export default BottomSheet;

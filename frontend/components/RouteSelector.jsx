@@ -1,16 +1,25 @@
 import { useState } from 'react';
-import { 
-  Shield, Zap, Mountain, Gauge, Clock, Navigation, 
-  MapPin, Target, ChevronRight, Star, CheckCircle
+import {
+  Shield,
+  Zap,
+  Mountain,
+  Gauge,
+  Clock,
+  Navigation,
+  MapPin,
+  Target,
+  ChevronRight,
+  Star,
+  CheckCircle,
 } from 'lucide-react';
 
-const RouteSelector = ({ 
-  routes, 
-  selectedRoute, 
+const RouteSelector = ({
+  routes,
+  selectedRoute,
   onSelectRoute,
   onNavigate,
   origin,
-  destination
+  destination,
 }) => {
   const [expandedRoute, setExpandedRoute] = useState(null);
 
@@ -52,13 +61,17 @@ const RouteSelector = ({
           <div className="flex items-center gap-2">
             <MapPin size={16} className="text-green-300" />
             <span className="text-sm truncate">
-              {origin ? `${origin[1].toFixed(4)}, ${origin[0].toFixed(4)}` : 'Origin'}
+              {origin
+                ? `${origin[1].toFixed(4)}, ${origin[0].toFixed(4)}`
+                : 'Origin'}
             </span>
           </div>
           <div className="flex items-center gap-2">
             <Target size={16} className="text-red-300" />
             <span className="text-sm truncate">
-              {destination ? `${destination[1].toFixed(4)}, ${destination[0].toFixed(4)}` : 'Destination'}
+              {destination
+                ? `${destination[1].toFixed(4)}, ${destination[0].toFixed(4)}`
+                : 'Destination'}
             </span>
           </div>
         </div>
@@ -79,7 +92,9 @@ const RouteSelector = ({
             <div className="p-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className={`p-2 rounded-lg ${getSafetyBg(route.safetyScore)}`}>
+                  <div
+                    className={`p-2 rounded-lg ${getSafetyBg(route.safetyScore)}`}
+                  >
                     <span className="text-2xl">{route.icon}</span>
                   </div>
                   <div>
@@ -106,7 +121,9 @@ const RouteSelector = ({
                 </div>
 
                 <div className="text-right">
-                  <div className={`text-2xl font-bold ${getSafetyColor(route.safetyScore)}`}>
+                  <div
+                    className={`text-2xl font-bold ${getSafetyColor(route.safetyScore)}`}
+                  >
                     {route.safetyScore}%
                   </div>
                   <div className="text-xs text-gray-500 mt-1">Safety Score</div>
@@ -136,13 +153,20 @@ const RouteSelector = ({
               {/* Expand for details */}
               {expandedRoute === route.id && (
                 <div className="mt-4 pt-4 border-t border-gray-200">
-                  <h5 className="font-semibold text-gray-700 mb-2">Route Details</h5>
+                  <h5 className="font-semibold text-gray-700 mb-2">
+                    Route Details
+                  </h5>
                   <div className="space-y-2">
                     {route.instructions.slice(0, 3).map((step, idx) => (
-                      <div key={idx} className="flex items-center gap-2 text-sm text-gray-600">
+                      <div
+                        key={idx}
+                        className="flex items-center gap-2 text-sm text-gray-600"
+                      >
                         <ChevronRight size={14} className="text-blue-500" />
                         <span>{step.instruction}</span>
-                        <span className="text-gray-400">• {step.distance} km</span>
+                        <span className="text-gray-400">
+                          • {step.distance} km
+                        </span>
                       </div>
                     ))}
                     {route.instructions.length > 3 && (

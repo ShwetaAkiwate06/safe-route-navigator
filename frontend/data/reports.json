@@ -26,7 +26,7 @@
     "type": "community",
     "title": "Neighborhood Watch",
     "description": "Active community patrols in evenings, WhatsApp alert group",
-    "coordinates": [77.628, 12.980],
+    "coordinates": [77.628, 12.98],
     "timestamp": "2024-01-13T15:45:00Z",
     "severity": "low",
     "members": 42,

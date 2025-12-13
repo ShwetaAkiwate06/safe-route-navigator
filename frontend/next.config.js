@@ -4,10 +4,10 @@ const nextConfig = {
     // Handle .geojson files
     config.module.rules.push({
       test: /\.geojson$/,
-      use: ["json-loader"]
+      use: ['json-loader'],
     });
     return config;
   },
-}
+};
 
 module.exports = nextConfig;

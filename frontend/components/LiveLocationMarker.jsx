@@ -45,7 +45,7 @@ const LiveLocationMarker = ({ map, location }) => {
       element: el,
       anchor: 'center',
       pitchAlignment: 'auto',
-      rotationAlignment: 'auto'
+      rotationAlignment: 'auto',
     })
       .setLngLat(location)
       .addTo(map);
@@ -58,7 +58,7 @@ const LiveLocationMarker = ({ map, location }) => {
       fillColor: 'rgba(59, 130, 246, 0.05)',
       strokeWidth: 1,
       fill: true,
-      strokeColor: 'rgba(59, 130, 246, 0.3)'
+      strokeColor: 'rgba(59, 130, 246, 0.3)',
     }).addTo(map);
 
     // Create pulsing circle effect
@@ -68,7 +68,7 @@ const LiveLocationMarker = ({ map, location }) => {
       color: 'transparent',
       fillColor: 'rgba(59, 130, 246, 0.1)',
       strokeWidth: 0,
-      fill: true
+      fill: true,
     }).addTo(map);
 
     // Animate pulsing circle
@@ -76,7 +76,7 @@ const LiveLocationMarker = ({ map, location }) => {
     let growing = true;
     const animatePulse = () => {
       if (!pulsingCircleRef.current) return;
-      
+
       if (growing) {
         radius += 0.5;
         if (radius > 80) growing = false;
@@ -84,11 +84,11 @@ const LiveLocationMarker = ({ map, location }) => {
         radius -= 0.5;
         if (radius < 50) growing = true;
       }
-      
+
       pulsingCircleRef.current.setRadius(radius);
       requestAnimationFrame(animatePulse);
     };
-    
+
     animatePulse();
 
     // Update position periodically for "live" feel
@@ -98,9 +98,9 @@ const LiveLocationMarker = ({ map, location }) => {
         const randomOffset = () => (Math.random() - 0.5) * 0.00005;
         const newLocation = [
           location[0] + randomOffset(),
-          location[1] + randomOffset()
+          location[1] + randomOffset(),
         ];
-        
+
         markerRef.current.setLngLat(newLocation);
         accuracyCircleRef.current.setCenter(newLocation);
         pulsingCircleRef.current.setCenter(newLocation);

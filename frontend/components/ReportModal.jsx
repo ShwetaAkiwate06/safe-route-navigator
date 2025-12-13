@@ -1,48 +1,88 @@
-import { Fragment, useState } from 'react'
-import { Dialog, Transition } from '@headlessui/react'
-import { 
-  X, 
-  AlertTriangle, 
-  MapPin, 
-  Camera, 
+import { Fragment, useState } from 'react';
+import { Dialog, Transition } from '@headlessui/react';
+import {
+  X,
+  AlertTriangle,
+  MapPin,
+  Camera,
   Shield,
-  CheckCircle
-} from 'lucide-react'
-import toast from 'react-hot-toast'
+  CheckCircle,
+} from 'lucide-react';
+import toast from 'react-hot-toast';
 
 const ReportModal = ({ isOpen, onClose }) => {
-  const [step, setStep] = useState(1)
+  const [step, setStep] = useState(1);
   const [report, setReport] = useState({
     type: 'incident',
     severity: 'medium',
     description: '',
     location: null,
     anonymous: true,
-    images: []
-  })
+    images: [],
+  });
 
   const reportTypes = [
-    { id: 'incident', label: 'Safety Incident', icon: AlertTriangle, color: 'text-red-600' },
-    { id: 'hazard', label: 'Road Hazard', icon: Shield, color: 'text-amber-600' },
-    { id: 'harassment', label: 'Harassment', icon: AlertTriangle, color: 'text-red-600' },
-    { id: 'suspicious', label: 'Suspicious Activity', icon: Shield, color: 'text-purple-600' },
-    { id: 'positive', label: 'Safe Area', icon: CheckCircle, color: 'text-green-600' }
-  ]
+    {
+      id: 'incident',
+      label: 'Safety Incident',
+      icon: AlertTriangle,
+      color: 'text-red-600',
+    },
+    {
+      id: 'hazard',
+      label: 'Road Hazard',
+      icon: Shield,
+      color: 'text-amber-600',
+    },
+    {
+      id: 'harassment',
+      label: 'Harassment',
+      icon: AlertTriangle,
+      color: 'text-red-600',
+    },
+    {
+      id: 'suspicious',
+      label: 'Suspicious Activity',
+      icon: Shield,
+      color: 'text-purple-600',
+    },
+    {
+      id: 'positive',
+      label: 'Safe Area',
+      icon: CheckCircle,
+      color: 'text-green-600',
+    },
+  ];
 
   const severityLevels = [
-    { id: 'low', label: 'Low', color: 'bg-green-100 text-green-800', description: 'Minor concern' },
-    { id: 'medium', label: 'Medium', color: 'bg-yellow-100 text-yellow-800', description: 'Be cautious' },
-    { id: 'high', label: 'High', color: 'bg-red-100 text-red-800', description: 'Immediate danger' }
-  ]
+    {
+      id: 'low',
+      label: 'Low',
+      color: 'bg-green-100 text-green-800',
+      description: 'Minor concern',
+    },
+    {
+      id: 'medium',
+      label: 'Medium',
+      color: 'bg-yellow-100 text-yellow-800',
+      description: 'Be cautious',
+    },
+    {
+      id: 'high',
+      label: 'High',
+      color: 'bg-red-100 text-red-800',
+      description: 'Immediate danger',
+    },
+  ];
 
   const getReportTitle = (reportType) => {
     const titles = {
-      'incident': 'Safety Incident',
-      'hazard': 'Road Hazard',
-      'harassment': 'Harassment Report',
-      'suspicious': 'Suspicious Activity',
-      'positive': 'Safe Area Report',
-      'default': 'Safety Report'
+      incident: 'Safety Incident',
+      hazard: 'Road Hazard',
+      harassment: 'Harassment Report',
+      suspicious: 'Suspicious Activity',
+      positive: 'Safe Area Report',
+      default: 'Safety Report',
     };
     return titles[reportType] || titles.default;
   };
@@ -59,22 +99,27 @@ const ReportModal = ({ isOpen, onClose }) => {
         },
         body: JSON.stringify(reportData),
       });
-      
+
       // Check if response is HTML or JSON
       const contentType = response.headers.get('content-type');
       if (!contentType || !contentType.includes('application/json')) {
         const text = await response.text();
-        console.error('Server returned HTML instead of JSON:', text.substring(0, 200));
-        throw new Error(`Server error ${response.status}: Check if backend is running`);
+        console.error(
+          'Server returned HTML instead of JSON:',
+          text.substring(0, 200),
+        );
+        throw new Error(
+          `Server error ${response.status}: Check if backend is running`,
+        );
       }
-      
+
       if (!response.ok) {
         const error = await response.json();
         throw new Error(error.message || 'Failed to create report');
       }
-      
+
       return response.json();
-    }
+    },
   };
 
   const handleSubmit = async () => {
@@ -82,7 +127,7 @@ const ReportModal = ({ isOpen, onClose }) => {
       // Get current location - defaults to Bengaluru
       let latitude = 12.9716;
       let longitude = 77.5946;
-      
+
       // Try to get user's actual location
       if (navigator.geolocation) {
         navigator.geolocation.getCurrentPosition(
@@ -93,17 +138,17 @@ const ReportModal = ({ isOpen, onClose }) => {
           () => {
             console.log('Using default location');
           },
-          { timeout: 5000 }
+          { timeout: 5000 },
         );
       }
-      
+
       // Convert severity string to number
       const severityMap = {
-        'low': 1,
-        'medium': 2,
-        'high': 3
+        low: 1,
+        medium: 2,
+        high: 3,
       };
-      
+
       // Prepare report data for backend
       const reportData = {
         type: report.type,
@@ -114,21 +159,24 @@ const ReportModal = ({ isOpen, onClose }) => {
         longitude: longitude,
         anonymous: report.anonymous,
         images: report.images,
-        userId: "user123", // You should get this from auth
-        userName: "Anonymous User"
+        userId: 'user123', // You should get this from auth
+        userName: 'Anonymous User',
       };
-      
+
       console.log('Submitting report data:', reportData);
-      
+
       // Submit to backend
       const result = await reportsAPI.createReport(reportData);
-      
+
       if (result.success) {
-        toast.success('Report submitted successfully! Thank you for making travel safer.', {
-          icon: '👮',
-          duration: 5000,
-        });
-        
+        toast.success(
+          'Report submitted successfully! Thank you for making travel safer.',
+          {
+            icon: '👮',
+            duration: 5000,
+          },
+        );
+
         // Reset and close
         setStep(1);
         setReport({
@@ -137,7 +185,7 @@ const ReportModal = ({ isOpen, onClose }) => {
           description: '',
           location: null,
           anonymous: true,
-          images: []
+          images: [],
         });
         onClose();
       }
@@ -203,14 +251,18 @@ const ReportModal = ({ isOpen, onClose }) => {
                   <div className="mt-6 flex items-center justify-between">
                     {[1, 2, 3].map((s) => (
                       <div key={s} className="flex items-center">
-                        <div className={`
+                        <div
+                          className={`
                           w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold
                           ${step >= s ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-500'}
-                        `}>
+                        `}
+                        >
                           {s}
                         </div>
                         {s < 3 && (
-                          <div className={`w-12 h-1 mx-2 ${step > s ? 'bg-blue-600' : 'bg-gray-200'}`} />
+                          <div
+                            className={`w-12 h-1 mx-2 ${step > s ? 'bg-blue-600' : 'bg-gray-200'}`}
+                          />
                         )}
                       </div>
                     ))}
@@ -229,18 +281,26 @@ const ReportModal = ({ isOpen, onClose }) => {
                           {reportTypes.map((type) => (
                             <button
                               key={type.id}
-                              onClick={() => setReport({ ...report, type: type.id })}
+                              onClick={() =>
+                                setReport({ ...report, type: type.id })
+                              }
                               className={`
                                 touch-target p-4 rounded-xl border safe-transition flex flex-col items-center
-                                ${report.type === type.id 
-                                  ? 'border-blue-500 bg-blue-50' 
-                                  : 'border-gray-200 hover:border-gray-300 hover:bg-gray-50'
+                                ${
+                                  report.type === type.id
+                                    ? 'border-blue-500 bg-blue-50'
+                                    : 'border-gray-200 hover:border-gray-300 hover:bg-gray-50'
                                 }
                               `}
                               aria-label={`Report ${type.label}`}
                             >
-                              <type.icon size={24} className={`mb-2 ${type.color}`} />
-                              <span className="text-sm font-medium">{type.label}</span>
+                              <type.icon
+                                size={24}
+                                className={`mb-2 ${type.color}`}
+                              />
+                              <span className="text-sm font-medium">
+                                {type.label}
+                              </span>
                             </button>
                           ))}
                         </div>
@@ -254,20 +314,27 @@ const ReportModal = ({ isOpen, onClose }) => {
                           {severityLevels.map((level) => (
                             <button
                               key={level.id}
-                              onClick={() => setReport({ ...report, severity: level.id })}
+                              onClick={() =>
+                                setReport({ ...report, severity: level.id })
+                              }
                               className={`
                                 touch-target w-full flex items-center justify-between p-3 rounded-lg border safe-transition
-                                ${report.severity === level.id 
-                                  ? 'border-blue-500 bg-blue-50' 
-                                  : 'border-gray-200 hover:border-gray-300 hover:bg-gray-50'
+                                ${
+                                  report.severity === level.id
+                                    ? 'border-blue-500 bg-blue-50'
+                                    : 'border-gray-200 hover:border-gray-300 hover:bg-gray-50'
                                 }
                               `}
                               aria-label={`${level.label} severity - ${level.description}`}
                             >
                               <span className="font-medium">{level.label}</span>
                               <div className="flex items-center space-x-2">
-                                <span className="text-sm text-gray-600">{level.description}</span>
-                                <span className={`px-2 py-1 rounded-full text-xs font-semibold ${level.color}`}>
+                                <span className="text-sm text-gray-600">
+                                  {level.description}
+                                </span>
+                                <span
+                                  className={`px-2 py-1 rounded-full text-xs font-semibold ${level.color}`}
+                                >
                                   {level.label}
                                 </span>
                               </div>
@@ -303,7 +370,9 @@ const ReportModal = ({ isOpen, onClose }) => {
                         <div className="grid grid-cols-3 gap-3">
                           <button className="touch-target aspect-square rounded-lg border-2 border-dashed border-gray-300 hover:border-blue-500 hover:bg-blue-50 safe-transition flex flex-col items-center justify-center">
                             <Camera size={24} className="text-gray-400 mb-2" />
-                            <span className="text-sm text-gray-500">Add Photo</span>
+                            <span className="text-sm text-gray-500">
+                              Add Photo
+                            </span>
                           </button>
                         </div>
                       </div>
@@ -318,13 +387,19 @@ const ReportModal = ({ isOpen, onClose }) => {
                         </label>
                         <textarea
                           value={report.description}
-                          onChange={(e) => setReport({ ...report, description: e.target.value })}
+                          onChange={(e) =>
+                            setReport({
+                              ...report,
+                              description: e.target.value,
+                            })
+                          }
                           placeholder="Describe what happened (people involved, time, exact location details)"
                           className="w-full h-32 px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
                           aria-label="Incident description"
                         />
                         <p className="text-xs text-gray-500 mt-2">
-                          Be specific but avoid personal information. Your report is anonymous.
+                          Be specific but avoid personal information. Your
+                          report is anonymous.
                         </p>
                       </div>
 
@@ -333,11 +408,19 @@ const ReportModal = ({ isOpen, onClose }) => {
                           type="checkbox"
                           id="anonymous"
                           checked={report.anonymous}
-                          onChange={(e) => setReport({ ...report, anonymous: e.target.checked })}
+                          onChange={(e) =>
+                            setReport({
+                              ...report,
+                              anonymous: e.target.checked,
+                            })
+                          }
                           className="w-4 h-4 text-blue-600 rounded focus:ring-blue-500"
                           aria-label="Submit report anonymously"
                         />
-                        <label htmlFor="anonymous" className="text-sm text-gray-900">
+                        <label
+                          htmlFor="anonymous"
+                          className="text-sm text-gray-900"
+                        >
                           Submit anonymously (recommended)
                         </label>
                       </div>
@@ -346,8 +429,13 @@ const ReportModal = ({ isOpen, onClose }) => {
                         <div className="flex items-start space-x-3">
                           <Shield size={18} className="text-blue-600 mt-0.5" />
                           <div className="text-sm text-blue-800">
-                            <p className="font-semibold">Your privacy is protected</p>
-                            <p className="mt-1">Reports are reviewed by moderators. Personal information is never shared with other users.</p>
+                            <p className="font-semibold">
+                              Your privacy is protected
+                            </p>
+                            <p className="mt-1">
+                              Reports are reviewed by moderators. Personal
+                              information is never shared with other users.
+                            </p>
                           </div>
                         </div>
                       </div>
@@ -396,7 +484,7 @@ const ReportModal = ({ isOpen, onClose }) => {
         </div>
       </Dialog>
     </Transition>
-  )
-}
+  );
+};
 
-export default ReportModal
+export default ReportModal;
