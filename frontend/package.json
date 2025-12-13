@@ -1,0 +1,32 @@
+{
+  "name": "smart-travel-safe-journey",
+  "version": "1.0.0",
+  "description": "Safety-first map application with real-time community reporting",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@headlessui/react": "^1.7.17",
+    "axios": "^1.6.2",
+    "clsx": "^2.0.0",
+    "lucide-react": "^0.309.0",
+    "mapbox-gl": "^2.15.0",
+    "maplibre-gl": "^5.14.0",
+    "next": "14.0.4",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "react-hot-toast": "^2.4.1",
+    "socket.io-client": "^4.7.2"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.16",
+    "eslint": "^8.56.0",
+    "eslint-config-next": "14.0.4",
+    "json-loader": "^0.5.7",
+    "postcss": "^8.4.32",
+    "tailwindcss": "^3.3.6"
+  }
+}

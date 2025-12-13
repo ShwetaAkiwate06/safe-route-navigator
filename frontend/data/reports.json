@@ -1,0 +1,68 @@
+[
+  {
+    "id": "1",
+    "type": "incident",
+    "title": "Street Harassment Report",
+    "description": "Verbal harassment reported by multiple users in this area after dark",
+    "coordinates": [77.596, 12.975],
+    "timestamp": "2024-01-15T18:30:00Z",
+    "severity": "medium",
+    "votes": 5,
+    "category": "harassment"
+  },
+  {
+    "id": "2",
+    "type": "hotel",
+    "title": "Women-Friendly Hotel",
+    "description": "24/7 security, well-lit parking, panic buttons in rooms",
+    "coordinates": [77.624, 12.962],
+    "timestamp": "2024-01-14T12:00:00Z",
+    "severity": "low",
+    "rating": 4.8,
+    "category": "accommodation"
+  },
+  {
+    "id": "3",
+    "type": "community",
+    "title": "Neighborhood Watch",
+    "description": "Active community patrols in evenings, WhatsApp alert group",
+    "coordinates": [77.628, 12.980],
+    "timestamp": "2024-01-13T15:45:00Z",
+    "severity": "low",
+    "members": 42,
+    "category": "community"
+  },
+  {
+    "id": "4",
+    "type": "incident",
+    "title": "Suspicious Activity",
+    "description": "Unattended vehicle parked for 48+ hours, reported to police",
+    "coordinates": [77.558, 12.978],
+    "timestamp": "2024-01-12T09:15:00Z",
+    "severity": "high",
+    "votes": 12,
+    "category": "suspicious"
+  },
+  {
+    "id": "5",
+    "type": "hotel",
+    "title": "Verified Safe Stay",
+    "description": "Female-only floors, security escort service available",
+    "coordinates": [77.612, 12.972],
+    "timestamp": "2024-01-11T14:20:00Z",
+    "severity": "low",
+    "rating": 4.9,
+    "category": "accommodation"
+  },
+  {
+    "id": "6",
+    "type": "community",
+    "title": "Safe Walking Group",
+    "description": "Organized walking groups for evening commute",
+    "coordinates": [77.618, 12.928],
+    "timestamp": "2024-01-10T17:30:00Z",
+    "severity": "low",
+    "members": 87,
+    "category": "community"
+  }
+]
