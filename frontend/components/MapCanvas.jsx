@@ -1,22 +1,22 @@
-import { useEffect, useRef, useState } from 'react';
-import maplibregl from 'maplibre-gl';
-import 'maplibre-gl/dist/maplibre-gl.css';
+import { useEffect, useRef, useState } from "react";
+import maplibregl from "maplibre-gl";
+import "maplibre-gl/dist/maplibre-gl.css";
 
 // ------------------------------
 // SAFETY SCORE BACKEND CALL
 // ------------------------------
 async function getSafetyScore(coords) {
   try {
-    const res = await fetch('http://localhost:5000/api/safety/score-route', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+    const res = await fetch("http://localhost:5000/api/safety/score-route", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ coordinates: coords }),
     });
 
     const data = await res.json();
     return data.safetyScore ?? 100;
   } catch (e) {
-    console.error('Safety score error:', e);
+    console.error("Safety score error:", e);
     return 100;
   }
 }
@@ -46,9 +46,9 @@ const MapCanvas = ({ userLocation, selectedLocation }) => {
       zoom: 13,
     });
 
-    map.current.addControl(new maplibregl.NavigationControl(), 'top-right');
+    map.current.addControl(new maplibregl.NavigationControl(), "top-right");
 
-    liveMarker.current = new maplibregl.Marker({ color: 'blue' })
+    liveMarker.current = new maplibregl.Marker({ color: "blue" })
       .setLngLat(userLocation)
       .addTo(map.current);
 
@@ -73,7 +73,7 @@ const MapCanvas = ({ userLocation, selectedLocation }) => {
 
     if (destMarker.current) destMarker.current.remove();
 
-    destMarker.current = new maplibregl.Marker({ color: 'red' })
+    destMarker.current = new maplibregl.Marker({ color: "red" })
       .setLngLat([lng, lat])
       .addTo(map.current);
 
@@ -88,7 +88,7 @@ const MapCanvas = ({ userLocation, selectedLocation }) => {
   const clearRouteLayers = () => {
     routes.forEach((_, i) => {
       try {
-        map.current.off('click', `route-${i}`);
+        map.current.off("click", `route-${i}`);
       } catch {}
 
       if (map.current.getLayer(`route-${i}`)) {
@@ -117,7 +117,7 @@ const MapCanvas = ({ userLocation, selectedLocation }) => {
       data.routes.map(async (route) => {
         const score = await getSafetyScore(route.geometry.coordinates);
         return { ...route, safetyScore: score };
-      }),
+      })
     );
 
     setRoutes(processedRoutes);
@@ -139,41 +139,39 @@ const MapCanvas = ({ userLocation, selectedLocation }) => {
       const score = route.safetyScore;
 
       const color =
-        score >= 75 ? '#10B981' : score >= 50 ? '#FBBF24' : '#EF4444';
+        score >= 75 ? "#10B981" : score >= 50 ? "#FBBF24" : "#EF4444";
 
       // Clean existing source/layer
-      if (map.current.getLayer(`route-${i}`))
-        map.current.removeLayer(`route-${i}`);
-      if (map.current.getSource(`route-${i}`))
-        map.current.removeSource(`route-${i}`);
+      if (map.current.getLayer(`route-${i}`)) map.current.removeLayer(`route-${i}`);
+      if (map.current.getSource(`route-${i}`)) map.current.removeSource(`route-${i}`);
 
       // Add new source
       map.current.addSource(`route-${i}`, {
-        type: 'geojson',
+        type: "geojson",
         data: {
-          type: 'Feature',
-          geometry: { type: 'LineString', coordinates: coords },
+          type: "Feature",
+          geometry: { type: "LineString", coordinates: coords },
         },
       });
 
       // Add visual line
       map.current.addLayer({
         id: `route-${i}`,
-        type: 'line',
+        type: "line",
         source: `route-${i}`,
         layout: {
-          'line-cap': 'round',
-          'line-join': 'round',
+          "line-cap": "round",
+          "line-join": "round",
         },
         paint: {
-          'line-color': color,
-          'line-width': selectedRouteIndex === i ? 8 : 5,
-          'line-opacity': selectedRouteIndex === i ? 1 : 0.4,
+          "line-color": color,
+          "line-width": selectedRouteIndex === i ? 8 : 5,
+          "line-opacity": selectedRouteIndex === i ? 1 : 0.4,
         },
       });
 
       // CLICK TO SELECT ROUTE
-      map.current.on('click', `route-${i}`, () => {
+      map.current.on("click", `route-${i}`, () => {
         setSelectedRouteIndex(i);
         drawRoutes(routeList);
       });
@@ -189,19 +187,19 @@ const MapCanvas = ({ userLocation, selectedLocation }) => {
     selectedRouteIndex !== null ? (
       <div
         style={{
-          position: 'absolute',
-          bottom: '20px',
-          left: '50%',
-          transform: 'translateX(-50%)',
-          background: 'white',
-          padding: '15px',
-          width: '300px',
-          borderRadius: '12px',
-          boxShadow: '0 4px 12px rgba(0,0,0,0.2)',
+          position: "absolute",
+          bottom: "20px",
+          left: "50%",
+          transform: "translateX(-50%)",
+          background: "white",
+          padding: "15px",
+          width: "300px",
+          borderRadius: "12px",
+          boxShadow: "0 4px 12px rgba(0,0,0,0.2)",
           zIndex: 20,
         }}
       >
-        <h3 style={{ fontSize: '18px', fontWeight: 'bold' }}>
+        <h3 style={{ fontSize: "18px", fontWeight: "bold" }}>
           Route {selectedRouteIndex + 1}
         </h3>
 
@@ -212,13 +210,13 @@ const MapCanvas = ({ userLocation, selectedLocation }) => {
         <button
           onClick={() => setSelectedRouteIndex(null)}
           style={{
-            marginTop: '10px',
-            padding: '10px',
-            width: '100%',
-            background: '#3B82F6',
-            color: 'white',
-            borderRadius: '8px',
-            border: 'none',
+            marginTop: "10px",
+            padding: "10px",
+            width: "100%",
+            background: "#3B82F6",
+            color: "white",
+            borderRadius: "8px",
+            border: "none",
           }}
         >
           Close
@@ -233,7 +231,7 @@ const MapCanvas = ({ userLocation, selectedLocation }) => {
     <>
       <div
         ref={mapContainer}
-        style={{ width: '100%', height: '100%', position: 'absolute' }}
+        style={{ width: "100%", height: "100%", position: "absolute" }}
       />
       <SelectedRoutePanel />
     </>
